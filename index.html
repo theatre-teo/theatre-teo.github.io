@@ -101,6 +101,7 @@ nav a:hover{background:var(--sea-soft)}
   .bookbar b{display:block;font-family:var(--display);font-weight:400;font-size:1rem;color:var(--sea)}
   .bookbar a{flex:none;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:1rem}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .show-ended footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 .cc{--night:#0e2236;--gold:#e0b65c;--cc-fg:#eef3f7;--cc-muted:#a9bccb;--cc-line:rgba(224,182,92,.35);background:var(--night);color:var(--cc-fg)}
 .cc .cc-eye{font-size:.8rem;letter-spacing:.2em;color:var(--gold)}
@@ -262,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="hero" id="home">
   <div class="wrap">
     <div>
-      <span class="eyebrow">다가오는 공연</span>
+      <span class="eyebrow" data-after-text="지난 공연">다가오는 공연</span>
       <h1><small>서정 생태 SF 가족 뮤지컬</small>바다로 가는 꿈</h1>
       <p class="lead">기억 없이 깨어난 돌고래 로봇 <b>해몽</b>, 그리고 고래 연구자였던 할머니 곁으로 돌아온 손녀 <b>모아</b>의 이야기입니다. 객석의 어린이 관객이 악기와 추임새로 함께하는 참여형 뮤지컬이에요.</p>
       <details class="story">
@@ -273,15 +274,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p>한편 육지에서는 고래 연구자였던 외할머니의 병상 곁에 서울에서 돌아온 손녀 <b>모아</b>가 있습니다. 모아의 집에서는 곁에 있어 주는 것, 기다려 주는 것 같은 당연한 일들이 당연하게 되지 않았습니다. 할머니는 늘 고래를 쫓아 바다에 나가 있었고, 엄마는 그 할머니를 기다렸고, 모아는 그 둘 사이에서 언제나 젖어 있었습니다. 그래서 울산을 떠났고, 고래도 멀리했고, 누구의 손녀라는 이름 없이 그냥 모아로 살고 싶었습니다. 그런데 막상 돌아와 보면, 떼어낸 줄 알았던 것들이 여전히 붙어 있습니다.</p>
           <p>두 존재의 이야기는 서로를 향해 천천히 수렴합니다. 마침내 사람들은 선택해야 합니다. 해몽을 곁에 남겨둘 것인가, 아니면 그가 진정 있어야 할 바다로 보내줄 것인가.</p>
           <blockquote>“한번은 돌아와야 한다. 그래야 다시 나아갈 수 있다.”</blockquote>
-          <p class="book-note">예약 폼을 작성하시면 담당자가 확인 연락을 드립니다. 관람 문의 010-2690-9219</p>
+          <p class="book-note" data-until-end>예약 폼을 작성하시면 담당자가 확인 연락을 드립니다. 관람 문의 010-2690-9219</p>
         </div>
       </details>
       <div class="dates">
         <div class="date-row done"><b>11.29 (일)</b><span>울산문화박람회 · 유에코(UECO) <span class="done-tag">공연 완료</span><br><a href="#expo">공연 영상 보기</a></span></div>
-        <div class="date-row"><b>12.13 (일)</b><span>본공연 · 울산문화예술회관 소극장<br>오후 4시 / 오후 7시 30분 · 전체 관람가</span></div>
+        <div class="date-row" data-done-after><b>12.13 (일)</b><span>본공연 · 울산문화예술회관 소극장<br>오후 4시 / 오후 7시 30분 · 전체 관람가</span></div>
       </div>
-      <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1QQp2dwYm8sL6r2h1ZBrxZJEBvMgcwD4ztRxc3XiSui4/viewform" target="_blank" rel="noopener">12월 본공연 예매하기</a><p class="dday" id="dday"></p></div>
-      <div class="qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="예매 신청서 QR코드"><rect width="45" height="45" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h2v1h-2zM14 2h2v1h-2zM19 2h1v1h-1zM21 2h4v1h-4zM27 2h2v1h-2zM30 2h1v1h-1zM32 2h1v1h-1zM34 2h1v1h-1zM36 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h3v1h-3zM18 3h2v1h-2zM22 3h2v1h-2zM27 3h3v1h-3zM32 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h2v1h-2zM19 4h6v1h-6zM26 4h2v1h-2zM33 4h2v1h-2zM36 4h1v1h-1zM38 4h3v1h-3zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h4v1h-4zM18 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM28 5h2v1h-2zM32 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h3v1h-3zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h2v1h-2zM22 6h4v1h-4zM30 6h1v1h-1zM33 6h2v1h-2zM36 6h1v1h-1zM38 6h3v1h-3zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM23 7h2v1h-2zM26 7h5v1h-5zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h7v1h-7zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h3v1h-3zM28 9h2v1h-2zM32 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h3v1h-3zM17 10h3v1h-3zM21 10h1v1h-1zM26 10h3v1h-3zM31 10h1v1h-1zM36 10h5v1h-5zM3 11h3v1h-3zM7 11h1v1h-1zM9 11h2v1h-2zM14 11h1v1h-1zM16 11h2v1h-2zM20 11h2v1h-2zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM32 11h4v1h-4zM37 11h2v1h-2zM40 11h3v1h-3zM2 12h7v1h-7zM11 12h1v1h-1zM13 12h3v1h-3zM18 12h3v1h-3zM22 12h1v1h-1zM26 12h1v1h-1zM28 12h2v1h-2zM32 12h1v1h-1zM34 12h1v1h-1zM36 12h1v1h-1zM2 13h2v1h-2zM6 13h2v1h-2zM9 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h2v1h-2zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h3v1h-3zM37 13h3v1h-3zM42 13h1v1h-1zM2 14h2v1h-2zM7 14h3v1h-3zM11 14h2v1h-2zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h2v1h-2zM25 14h3v1h-3zM30 14h4v1h-4zM35 14h1v1h-1zM39 14h2v1h-2zM3 15h2v1h-2zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h2v1h-2zM23 15h2v1h-2zM27 15h3v1h-3zM34 15h2v1h-2zM38 15h4v1h-4zM5 16h2v1h-2zM8 16h9v1h-9zM18 16h2v1h-2zM22 16h1v1h-1zM25 16h2v1h-2zM29 16h2v1h-2zM33 16h1v1h-1zM35 16h1v1h-1zM38 16h2v1h-2zM2 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h3v1h-3zM29 17h1v1h-1zM32 17h3v1h-3zM36 17h4v1h-4zM41 17h2v1h-2zM2 18h1v1h-1zM4 18h1v1h-1zM7 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h1v1h-1zM24 18h12v1h-12zM37 18h1v1h-1zM39 18h4v1h-4zM3 19h2v1h-2zM6 19h2v1h-2zM9 19h3v1h-3zM13 19h1v1h-1zM15 19h3v1h-3zM20 19h2v1h-2zM24 19h2v1h-2zM29 19h3v1h-3zM33 19h2v1h-2zM36 19h3v1h-3zM40 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM34 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM40 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM28 21h6v1h-6zM36 21h1v1h-1zM38 21h2v1h-2zM41 21h2v1h-2zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h4v1h-4zM29 22h2v1h-2zM34 22h2v1h-2zM41 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM17 23h1v1h-1zM22 23h1v1h-1zM25 23h8v1h-8zM34 23h1v1h-1zM36 23h4v1h-4zM41 23h2v1h-2zM3 24h7v1h-7zM11 24h2v1h-2zM18 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h6v1h-6zM34 24h1v1h-1zM36 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM38 25h2v1h-2zM2 26h3v1h-3zM6 26h7v1h-7zM14 26h6v1h-6zM24 26h6v1h-6zM31 26h1v1h-1zM37 26h1v1h-1zM40 26h1v1h-1zM3 27h1v1h-1zM6 27h2v1h-2zM9 27h2v1h-2zM15 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h1v1h-1zM32 27h2v1h-2zM35 27h5v1h-5zM42 27h1v1h-1zM3 28h2v1h-2zM8 28h1v1h-1zM10 28h2v1h-2zM13 28h2v1h-2zM16 28h1v1h-1zM18 28h3v1h-3zM22 28h1v1h-1zM29 28h4v1h-4zM34 28h1v1h-1zM36 28h1v1h-1zM2 29h3v1h-3zM6 29h2v1h-2zM11 29h1v1h-1zM14 29h3v1h-3zM18 29h1v1h-1zM20 29h4v1h-4zM25 29h1v1h-1zM32 29h5v1h-5zM38 29h2v1h-2zM3 30h1v1h-1zM5 30h1v1h-1zM7 30h2v1h-2zM10 30h6v1h-6zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM27 30h3v1h-3zM31 30h1v1h-1zM33 30h2v1h-2zM36 30h1v1h-1zM39 30h2v1h-2zM2 31h1v1h-1zM4 31h2v1h-2zM9 31h3v1h-3zM16 31h4v1h-4zM22 31h2v1h-2zM26 31h1v1h-1zM28 31h3v1h-3zM32 31h1v1h-1zM35 31h1v1h-1zM37 31h2v1h-2zM2 32h1v1h-1zM4 32h1v1h-1zM6 32h6v1h-6zM13 32h2v1h-2zM20 32h2v1h-2zM23 32h2v1h-2zM27 32h1v1h-1zM34 32h4v1h-4zM39 32h2v1h-2zM2 33h1v1h-1zM4 33h2v1h-2zM7 33h1v1h-1zM11 33h1v1h-1zM13 33h4v1h-4zM18 33h1v1h-1zM21 33h4v1h-4zM26 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM35 33h3v1h-3zM41 33h1v1h-1zM2 34h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h2v1h-2zM15 34h1v1h-1zM18 34h2v1h-2zM21 34h2v1h-2zM24 34h1v1h-1zM27 34h1v1h-1zM30 34h2v1h-2zM34 34h5v1h-5zM40 34h3v1h-3zM10 35h1v1h-1zM12 35h2v1h-2zM18 35h4v1h-4zM23 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM34 35h1v1h-1zM38 35h2v1h-2zM42 35h1v1h-1zM2 36h7v1h-7zM15 36h3v1h-3zM19 36h1v1h-1zM22 36h2v1h-2zM27 36h3v1h-3zM32 36h3v1h-3zM36 36h1v1h-1zM38 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h3v1h-3zM18 37h3v1h-3zM23 37h5v1h-5zM33 37h2v1h-2zM38 37h2v1h-2zM42 37h1v1h-1zM2 38h1v1h-1zM4 38h3v1h-3zM8 38h1v1h-1zM10 38h2v1h-2zM13 38h1v1h-1zM15 38h2v1h-2zM21 38h3v1h-3zM26 38h1v1h-1zM28 38h1v1h-1zM30 38h1v1h-1zM32 38h1v1h-1zM34 38h5v1h-5zM42 38h1v1h-1zM2 39h1v1h-1zM4 39h3v1h-3zM8 39h1v1h-1zM10 39h1v1h-1zM12 39h2v1h-2zM15 39h1v1h-1zM17 39h2v1h-2zM20 39h2v1h-2zM23 39h2v1h-2zM27 39h1v1h-1zM30 39h1v1h-1zM33 39h3v1h-3zM37 39h1v1h-1zM39 39h2v1h-2zM2 40h1v1h-1zM4 40h3v1h-3zM8 40h1v1h-1zM10 40h3v1h-3zM15 40h2v1h-2zM19 40h2v1h-2zM27 40h3v1h-3zM31 40h3v1h-3zM35 40h6v1h-6zM2 41h1v1h-1zM8 41h1v1h-1zM11 41h1v1h-1zM15 41h1v1h-1zM19 41h1v1h-1zM23 41h4v1h-4zM28 41h3v1h-3zM33 41h1v1h-1zM35 41h1v1h-1zM38 41h2v1h-2zM41 41h1v1h-1zM2 42h7v1h-7zM10 42h3v1h-3zM17 42h5v1h-5zM24 42h1v1h-1zM26 42h6v1h-6zM33 42h1v1h-1zM37 42h4v1h-4z" fill="#000"/></svg><span>휴대폰으로 찍으면<br>예매 신청서가 열려요</span></div>
+      <div class="cta"><a class="btn" data-until-end href="https://docs.google.com/forms/d/1QQp2dwYm8sL6r2h1ZBrxZJEBvMgcwD4ztRxc3XiSui4/viewform" target="_blank" rel="noopener">12월 본공연 예매하기</a><p class="dday" id="dday"></p></div>
+      <div class="qr" data-until-end><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="예매 신청서 QR코드"><rect width="45" height="45" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h2v1h-2zM14 2h2v1h-2zM19 2h1v1h-1zM21 2h4v1h-4zM27 2h2v1h-2zM30 2h1v1h-1zM32 2h1v1h-1zM34 2h1v1h-1zM36 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h3v1h-3zM18 3h2v1h-2zM22 3h2v1h-2zM27 3h3v1h-3zM32 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM16 4h2v1h-2zM19 4h6v1h-6zM26 4h2v1h-2zM33 4h2v1h-2zM36 4h1v1h-1zM38 4h3v1h-3zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h4v1h-4zM18 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM28 5h2v1h-2zM32 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h3v1h-3zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h2v1h-2zM22 6h4v1h-4zM30 6h1v1h-1zM33 6h2v1h-2zM36 6h1v1h-1zM38 6h3v1h-3zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM23 7h2v1h-2zM26 7h5v1h-5zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h7v1h-7zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h3v1h-3zM28 9h2v1h-2zM32 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h3v1h-3zM17 10h3v1h-3zM21 10h1v1h-1zM26 10h3v1h-3zM31 10h1v1h-1zM36 10h5v1h-5zM3 11h3v1h-3zM7 11h1v1h-1zM9 11h2v1h-2zM14 11h1v1h-1zM16 11h2v1h-2zM20 11h2v1h-2zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM32 11h4v1h-4zM37 11h2v1h-2zM40 11h3v1h-3zM2 12h7v1h-7zM11 12h1v1h-1zM13 12h3v1h-3zM18 12h3v1h-3zM22 12h1v1h-1zM26 12h1v1h-1zM28 12h2v1h-2zM32 12h1v1h-1zM34 12h1v1h-1zM36 12h1v1h-1zM2 13h2v1h-2zM6 13h2v1h-2zM9 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM22 13h2v1h-2zM28 13h1v1h-1zM30 13h1v1h-1zM32 13h3v1h-3zM37 13h3v1h-3zM42 13h1v1h-1zM2 14h2v1h-2zM7 14h3v1h-3zM11 14h2v1h-2zM15 14h3v1h-3zM19 14h1v1h-1zM21 14h2v1h-2zM25 14h3v1h-3zM30 14h4v1h-4zM35 14h1v1h-1zM39 14h2v1h-2zM3 15h2v1h-2zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h2v1h-2zM23 15h2v1h-2zM27 15h3v1h-3zM34 15h2v1h-2zM38 15h4v1h-4zM5 16h2v1h-2zM8 16h9v1h-9zM18 16h2v1h-2zM22 16h1v1h-1zM25 16h2v1h-2zM29 16h2v1h-2zM33 16h1v1h-1zM35 16h1v1h-1zM38 16h2v1h-2zM2 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h3v1h-3zM29 17h1v1h-1zM32 17h3v1h-3zM36 17h4v1h-4zM41 17h2v1h-2zM2 18h1v1h-1zM4 18h1v1h-1zM7 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h1v1h-1zM24 18h12v1h-12zM37 18h1v1h-1zM39 18h4v1h-4zM3 19h2v1h-2zM6 19h2v1h-2zM9 19h3v1h-3zM13 19h1v1h-1zM15 19h3v1h-3zM20 19h2v1h-2zM24 19h2v1h-2zM29 19h3v1h-3zM33 19h2v1h-2zM36 19h3v1h-3zM40 19h3v1h-3zM2 20h1v1h-1zM4 20h1v1h-1zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM34 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM40 20h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM28 21h6v1h-6zM36 21h1v1h-1zM38 21h2v1h-2zM41 21h2v1h-2zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h4v1h-4zM29 22h2v1h-2zM34 22h2v1h-2zM41 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM17 23h1v1h-1zM22 23h1v1h-1zM25 23h8v1h-8zM34 23h1v1h-1zM36 23h4v1h-4zM41 23h2v1h-2zM3 24h7v1h-7zM11 24h2v1h-2zM18 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h6v1h-6zM34 24h1v1h-1zM36 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM38 25h2v1h-2zM2 26h3v1h-3zM6 26h7v1h-7zM14 26h6v1h-6zM24 26h6v1h-6zM31 26h1v1h-1zM37 26h1v1h-1zM40 26h1v1h-1zM3 27h1v1h-1zM6 27h2v1h-2zM9 27h2v1h-2zM15 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h1v1h-1zM32 27h2v1h-2zM35 27h5v1h-5zM42 27h1v1h-1zM3 28h2v1h-2zM8 28h1v1h-1zM10 28h2v1h-2zM13 28h2v1h-2zM16 28h1v1h-1zM18 28h3v1h-3zM22 28h1v1h-1zM29 28h4v1h-4zM34 28h1v1h-1zM36 28h1v1h-1zM2 29h3v1h-3zM6 29h2v1h-2zM11 29h1v1h-1zM14 29h3v1h-3zM18 29h1v1h-1zM20 29h4v1h-4zM25 29h1v1h-1zM32 29h5v1h-5zM38 29h2v1h-2zM3 30h1v1h-1zM5 30h1v1h-1zM7 30h2v1h-2zM10 30h6v1h-6zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM27 30h3v1h-3zM31 30h1v1h-1zM33 30h2v1h-2zM36 30h1v1h-1zM39 30h2v1h-2zM2 31h1v1h-1zM4 31h2v1h-2zM9 31h3v1h-3zM16 31h4v1h-4zM22 31h2v1h-2zM26 31h1v1h-1zM28 31h3v1h-3zM32 31h1v1h-1zM35 31h1v1h-1zM37 31h2v1h-2zM2 32h1v1h-1zM4 32h1v1h-1zM6 32h6v1h-6zM13 32h2v1h-2zM20 32h2v1h-2zM23 32h2v1h-2zM27 32h1v1h-1zM34 32h4v1h-4zM39 32h2v1h-2zM2 33h1v1h-1zM4 33h2v1h-2zM7 33h1v1h-1zM11 33h1v1h-1zM13 33h4v1h-4zM18 33h1v1h-1zM21 33h4v1h-4zM26 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM35 33h3v1h-3zM41 33h1v1h-1zM2 34h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h2v1h-2zM15 34h1v1h-1zM18 34h2v1h-2zM21 34h2v1h-2zM24 34h1v1h-1zM27 34h1v1h-1zM30 34h2v1h-2zM34 34h5v1h-5zM40 34h3v1h-3zM10 35h1v1h-1zM12 35h2v1h-2zM18 35h4v1h-4zM23 35h1v1h-1zM27 35h2v1h-2zM30 35h1v1h-1zM34 35h1v1h-1zM38 35h2v1h-2zM42 35h1v1h-1zM2 36h7v1h-7zM15 36h3v1h-3zM19 36h1v1h-1zM22 36h2v1h-2zM27 36h3v1h-3zM32 36h3v1h-3zM36 36h1v1h-1zM38 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h3v1h-3zM18 37h3v1h-3zM23 37h5v1h-5zM33 37h2v1h-2zM38 37h2v1h-2zM42 37h1v1h-1zM2 38h1v1h-1zM4 38h3v1h-3zM8 38h1v1h-1zM10 38h2v1h-2zM13 38h1v1h-1zM15 38h2v1h-2zM21 38h3v1h-3zM26 38h1v1h-1zM28 38h1v1h-1zM30 38h1v1h-1zM32 38h1v1h-1zM34 38h5v1h-5zM42 38h1v1h-1zM2 39h1v1h-1zM4 39h3v1h-3zM8 39h1v1h-1zM10 39h1v1h-1zM12 39h2v1h-2zM15 39h1v1h-1zM17 39h2v1h-2zM20 39h2v1h-2zM23 39h2v1h-2zM27 39h1v1h-1zM30 39h1v1h-1zM33 39h3v1h-3zM37 39h1v1h-1zM39 39h2v1h-2zM2 40h1v1h-1zM4 40h3v1h-3zM8 40h1v1h-1zM10 40h3v1h-3zM15 40h2v1h-2zM19 40h2v1h-2zM27 40h3v1h-3zM31 40h3v1h-3zM35 40h6v1h-6zM2 41h1v1h-1zM8 41h1v1h-1zM11 41h1v1h-1zM15 41h1v1h-1zM19 41h1v1h-1zM23 41h4v1h-4zM28 41h3v1h-3zM33 41h1v1h-1zM35 41h1v1h-1zM38 41h2v1h-2zM41 41h1v1h-1zM2 42h7v1h-7zM10 42h3v1h-3zM17 42h5v1h-5zM24 42h1v1h-1zM26 42h6v1h-6zM33 42h1v1h-1zM37 42h4v1h-4z" fill="#000"/></svg><span>휴대폰으로 찍으면<br>예매 신청서가 열려요</span></div>
       <p class="credit">원작 김초엽 「바다로 가는 꿈」 · 각색/연출 이상훈 · 작곡·편곡·지휘 신윤희 · 음악감독·프로듀서 조이안 · 안무·움직임 변은영<br>주최 울산문화관광재단 · 주관 극단 터 · 후원 문화체육관광부, 울산광역시<br>협력 뮤키즈 예술단 · 조이 뮤지컬 컴퍼니 · NB dance company</p>
       <div class="theme"><span>주제곡 듣기 · 〈바다로 가는 꿈〉 Overture</span><audio controls preload="none" src="audio/theme-overture.mp3"></audio></div>
     </div>
@@ -427,7 +428,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="history">
       <h3>걸어온 길</h3>
       <ol class="tl">
-        <li><time>2026. 12.</time><span>〈바다로 가는 꿈〉 본공연 · 울산문화예술회관 소극장 <small>(예정)</small></span></li>
+        <li><time>2026. 12.</time><span>〈바다로 가는 꿈〉 본공연 · 울산문화예술회관 소극장 <small data-until-end>(예정)</small></span></li>
         <li><time>2026. 11.</time><span>〈바다로 가는 꿈〉 울산문화박람회 공연 · 유에코 <small>(2026 문화도시 울산 조성사업 선정)</small></span></li>
         <li><time>2026. 8.</time><span>〈고래, 소녀의 꿈을 품다〉 · 장생포문화창고 W소극장 <small>(울산문화관광재단 2026 예술창작활동지원 선정)</small></span></li>
         <li><time>2024. 11.</time><span>〈바다로 간 기사들〉 · 예문아트홀 <small>(2024 공연장 대관료 지원사업 선정)</small></span></li>
@@ -448,7 +449,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sec-head"><h2>공연 기록</h2><p>2019년부터 무대에 올린 작품들 · 포스터를 누르면 크게 보여요</p></div>
     <div class="rep">
       <article class="show">
-        <button class="thumb pic" data-full="img/dream-2026-v3.jpg" aria-label="바다로 가는 꿈 포스터 크게 보기"><img src="img/dream-2026-v3-s.jpg" alt="바다로 가는 꿈 포스터" loading="lazy"><span class="tag now">공연 예정</span></button>
+        <button class="thumb pic" data-full="img/dream-2026-v3.jpg" aria-label="바다로 가는 꿈 포스터 크게 보기"><img src="img/dream-2026-v3-s.jpg" alt="바다로 가는 꿈 포스터" loading="lazy"><span class="tag now" data-after-text="공연 완료">공연 예정</span></button>
         <div class="body">
           <h3>바다로 가는 꿈</h3>
           <div class="meta">서정 생태 SF 가족 뮤지컬 · 원작 김초엽</div>
@@ -560,19 +561,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <dialog id="viewer" aria-label="포스터 크게 보기"><img id="viewerImg" alt=""><button id="viewerClose">닫기</button></dialog>
 
-<div class="bookbar"><span><b>바다로 가는 꿈</b>12.13(일) 오후 4시·7시 30분</span><a href="https://docs.google.com/forms/d/1QQp2dwYm8sL6r2h1ZBrxZJEBvMgcwD4ztRxc3XiSui4/viewform" target="_blank" rel="noopener">예매하기</a></div>
+<div class="bookbar" data-until-end><span><b>바다로 가는 꿈</b>12.13(일) 오후 4시·7시 30분</span><a href="https://docs.google.com/forms/d/1QQp2dwYm8sL6r2h1ZBrxZJEBvMgcwD4ztRxc3XiSui4/viewform" target="_blank" rel="noopener">예매하기</a></div>
 
 <footer><div class="wrap"><span>© 2026 극단 터 · 울산</span><span>대표 이상훈</span></div></footer>
 
 <script>
-// D-day
+// 공연 일정에 따라 예매 영역 자동 전환
+// 다음 작품 때는 아래 날짜만 바꾸면 됩니다. (시간은 한국 시간)
+const SHOW={
+  first:'2026-11-29T00:00:00+09:00', // 첫 공연 날
+  main:'2026-12-13T00:00:00+09:00',  // 본공연 날
+  end:'2026-12-14T00:00:00+09:00'    // 이 시각부터 '공연 끝' 상태 (보통 마지막 공연 다음 날 0시)
+};
+// 표시 규칙 (HTML 속성):
+//  data-until-end          → 공연이 끝나면 숨김 (예매 버튼, QR, 하단 바 등)
+//  data-after-text="문구"  → 공연이 끝나면 글자를 이 문구로 바꿈
+//  data-done-after         → 공연이 끝나면 날짜 행에 '공연 완료' 표시
+// 미리보기: 주소 뒤에 ?date=2026-12-20 을 붙이면 그 날짜 기준으로 보여 줍니다.
 (function(){
-  const el=document.getElementById('dday');
-  const now=new Date(), start=new Date('2026-11-29T00:00:00+09:00'), main=new Date('2026-12-13T00:00:00+09:00');
+  const q=new URLSearchParams(location.search).get('date');
+  const now=q?new Date(q+(q.length<=10?'T12:00:00+09:00':'')):new Date();
+  const t=k=>new Date(SHOW[k]);
   const days=d=>Math.ceil((d-now)/86400000);
-  if(days(start)>0) el.textContent='첫 공연까지 D-'+days(start);
-  else if(days(main)>0) el.textContent='본공연까지 D-'+days(main);
-  else el.textContent='';
+  const dday=document.getElementById('dday');
+  if(now>=t('end')){
+    document.documentElement.classList.add('show-ended');
+    document.querySelectorAll('[data-until-end]').forEach(e=>e.hidden=true);
+    document.querySelectorAll('[data-after-text]').forEach(e=>e.textContent=e.dataset.afterText);
+    document.querySelectorAll('[data-done-after]').forEach(e=>{
+      e.classList.add('done');
+      const sp=e.querySelector('span');
+      if(sp&&!sp.querySelector('.done-tag')){const tag=document.createElement('span');tag.className='done-tag';tag.textContent='공연 완료';const br=sp.querySelector('br');sp.insertBefore(document.createTextNode(' '),br);sp.insertBefore(tag,br);}
+    });
+    if(dday) dday.textContent='';
+  }else if(dday){
+    if(days(t('first'))>0) dday.textContent='첫 공연까지 D-'+days(t('first'));
+    else if(days(t('main'))>0) dday.textContent='본공연까지 D-'+days(t('main'));
+    else dday.textContent='오늘 공연합니다!';
+  }
 })();
 
 // 썸네일 그림 (포스터가 생기면 사진으로 교체)
