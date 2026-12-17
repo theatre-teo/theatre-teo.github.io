@@ -130,13 +130,9 @@ function choice_(f, t, h, list, req) {
 function describe_(f, map) {
   var fields = {};
   Object.keys(map).forEach(function (k) {
-    var it = map[k], typed, v;
-    if (it.getType() === FormApp.ItemType.MULTIPLE_CHOICE) {
-      typed = it.asMultipleChoiceItem(); v = typed.getChoices()[0].getValue();
-    } else if (it.getType() === FormApp.ItemType.PARAGRAPH_TEXT) {
-      typed = it.asParagraphTextItem(); v = 'x';
-    } else { typed = it.asTextItem(); v = 'x'; }
-    var url = f.createResponse().withItemResponse(typed.createResponse(v)).toPrefilledUrl();
+    var it = map[k]; // 이미 TextItem / ParagraphTextItem / MultipleChoiceItem 입니다
+    var v = it.getChoices ? it.getChoices()[0].getValue() : 'x';
+    var url = f.createResponse().withItemResponse(it.createResponse(v)).toPrefilledUrl();
     var m = url.match(/entry\.\d+/);
     fields[k] = m ? m[0] : '?';
   });
