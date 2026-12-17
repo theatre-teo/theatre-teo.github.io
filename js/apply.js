@@ -5,10 +5,11 @@
 //   name      : 신청서에 보이는 이름
 //   types     : 신청할 수 있는 단체 유형 (school, company, club, disability, other)
 //   capacity  : 정원 안내 문구 ('' 이면 '상담 후 안내')
-//   open/close: 모집 시작일·마감일 'YYYY-MM-DD' ('' 이면 상시 접수)
+//   open/close: 모집 시작일·마감일 'YYYY-MM-DD' (비우면 period 문구, period 도 없으면 '상시 접수')
+//   period    : 날짜 없이 보여 줄 모집 안내 (예: '학기별 모집')
 //   custom    : true 면 고를 때 '맞춤형 요청' 칸이 나옴
 const PROGRAMS=[
-  {id:'sumbi', name:'두모악, 슬도에 남은 숨비소리', types:['school'], capacity:'', open:'', close:''},
+  {id:'sumbi', name:'두모악, 슬도에 남은 숨비소리', types:['school'], capacity:'학급당 25명 이내', open:'', close:'', period:'학기별 모집'},
   {id:'custom', name:'맞춤형 프로그램', types:['school','company','club','disability','other'], capacity:'', open:'', close:'', custom:true}
 ];
 
@@ -46,7 +47,7 @@ const APPLY=Object.assign({
   const statusOf=p=>{
     if(p.open&&today<parse(p.open)) return {key:'soon',label:'모집 예정 · '+p.open.slice(5).replace('-','.')+'부터'};
     if(p.close&&today>parse(p.close)) return {key:'closed',label:'모집 마감'};
-    return {key:'open',label:p.close?'모집 중 · '+p.close.slice(5).replace('-','.')+'까지':'상시 접수'};
+    return {key:'open',label:p.close?'모집 중 · '+p.close.slice(5).replace('-','.')+'까지':(p.period||'상시 접수')};
   };
 
   // 프로그램 소개의 모집 상태·정원 표시
@@ -136,7 +137,7 @@ const APPLY=Object.assign({
     const out=[], f=APPLY.forms;
     const typeKey=form.elements.type.value;
     if(d.sumbi){
-      const classes=[val('grade'),val('classes')&&val('classes')+'개 학급',val('perClass')&&'학급당 '+val('perClass')+'명',d.count&&'총 '+d.count+'명'].filter(Boolean).join(' / ');
+      const classes=[val('classes')&&val('classes')+'개 학급',val('perClass')&&'학급당 '+val('perClass')+'명',d.count&&'총 '+d.count+'명'].filter(Boolean).join(' / ');
       out.push({key:'sumbi',form:f.sumbi,data:Object.assign({org:d.org,name:d.name,tel:d.tel,classes,
         msg:[d.msg,d.place&&'장소: '+d.place].filter(Boolean).join('\n'),emailAddress:d.email},d.sumbi,{when:'희망 시작일 '+d.date+' / '+d.sumbi.when})});
     }
