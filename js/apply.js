@@ -1,70 +1,155 @@
-// 단체 신청서 보내기
+// 교육 프로그램 단체 신청서
 //
-// ▶ 받는 방법 설정
-//  1) googleForm.action 이 비어 있으면: 신청자가 '보내기'를 누를 때
-//     내용이 채워진 메일 창이 열립니다 (받는 사람 = email).
-//  2) 구글 설문지로 모으려면: 설문지를 만든 뒤 아래 action 과 각 칸의 entry 번호를 채우세요.
-//     응답이 구글 설문지·시트에 바로 쌓이고, 신청자는 페이지를 벗어나지 않습니다.
-//     action 예: 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
-const APPLY={
+// ▶ 프로그램 목록·정원·모집 기간 (새 프로그램이 열리면 여기에 한 줄 추가)
+//   id        : 영어 이름 (education.html 의 data-status="..." 와 같게)
+//   name      : 신청서에 보이는 이름
+//   types     : 신청할 수 있는 단체 유형 (school, company, club, disability, other)
+//   capacity  : 정원 안내 문구 ('' 이면 '상담 후 안내')
+//   open/close: 모집 시작일·마감일 'YYYY-MM-DD' ('' 이면 상시 접수)
+//   custom    : true 면 고를 때 '맞춤형 요청' 칸이 나옴
+const PROGRAMS=[
+  {id:'sumbi', name:'두모악, 슬도에 남은 숨비소리', types:['school'], capacity:'', open:'', close:''},
+  {id:'custom', name:'맞춤형 프로그램', types:['school','company','club','disability','other'], capacity:'', open:'', close:'', custom:true}
+];
+
+// ▶ 신청 기한: 수업 희망일 며칠 전까지 받을지 (1개월)
+const LEAD_MONTHS=1;
+
+// ▶ 받는 방법
+//  googleForm.action 이 비어 있으면 신청 내용이 채워진 메일 창이 열립니다 (받는 사람 = email).
+//  구글 설문지를 만들고 action 과 각 질문의 entry 번호를 넣으면 응답이 설문지·시트로 바로 쌓입니다.
+//  action 예: 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
+//  emailAddress: 설문지에서 '이메일 주소 수집 → 응답자 입력'과 '응답 사본 보내기'를 켜면
+//  신청자 이메일로 접수 확인 메일이 갑니다.
+const APPLY=Object.assign({
   email:'landtravel@hanmail.net',
   googleForm:{
     action:'',
-    fields:{ // 이 페이지의 칸 이름 : 구글 설문지 entry 번호
-      org:'', type:'', name:'', tel:'', email:'', program:'', who:'', count:'', when:'', place:'', msg:''
+    fields:{ // 신청서 항목 : 구글 설문지 entry 번호 (예: 'entry.123456789')
+      type:'', org:'', name:'', tel:'', program:'', date:'', count:'', place:'', detail:'', custom:'', msg:'',
+      emailAddress:'emailAddress'
     }
   }
-};
+},window.APPLY_OVERRIDE||{});
 
 (function(){
   const form=document.getElementById('applyForm');
+  const today=new Date(); today.setHours(0,0,0,0);
+  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+  const statusOf=p=>{
+    if(p.open&&today<parse(p.open)) return {key:'soon',label:'모집 예정 · '+p.open.slice(5).replace('-','.')+'부터'};
+    if(p.close&&today>parse(p.close)) return {key:'closed',label:'모집 마감'};
+    return {key:'open',label:p.close?'모집 중 · '+p.close.slice(5).replace('-','.')+'까지':'상시 접수'};
+  };
+
+  // 프로그램 소개의 모집 상태·정원 표시
+  PROGRAMS.forEach(p=>{
+    const st=statusOf(p);
+    document.querySelectorAll('[data-status="'+p.id+'"]').forEach(e=>{e.textContent=st.label;e.dataset.state=st.key;});
+    document.querySelectorAll('[data-capacity="'+p.id+'"]').forEach(e=>{if(p.capacity)e.textContent=p.capacity;});
+  });
   if(!form) return;
+
+  const TYPE_LABEL={school:'학교',company:'회사·기관',club:'동호회·모임',disability:'장애인 단체·기관',other:'기타'};
   const err=document.getElementById('formErr');
   const result=document.getElementById('result');
   const btn=document.getElementById('submitBtn');
-  const LABELS={org:'단체 이름',type:'단체 종류',name:'담당자',tel:'연락처',email:'이메일',program:'희망 프로그램',who:'참여 대상',count:'예상 인원',when:'희망 시기',place:'장소',msg:'하고 싶은 말'};
+  const box=document.getElementById('progChoices');
+  const customBox=form.querySelector('.by-custom');
+
+  // 희망 시작일: 오늘부터 1개월 뒤부터 고를 수 있음
+  const minDate=new Date(today); minDate.setMonth(minDate.getMonth()+LEAD_MONTHS);
+  const dateEl=form.elements.date;
+  dateEl.min=ymd(minDate);
+  document.getElementById('dateHint').textContent=ymd(minDate).replace(/-/g,'.')+' 이후';
+
+  // 유형에 따라 프로그램 선택지와 유형별 칸 바꾸기
+  const renderPrograms=type=>{
+    const keep=new Set([...box.querySelectorAll('input:checked')].map(i=>i.value));
+    box.innerHTML='';
+    PROGRAMS.filter(p=>!type||p.types.includes(type)).forEach(p=>{
+      const st=statusOf(p), closed=st.key!=='open';
+      const l=document.createElement('label');
+      if(closed) l.className='off';
+      const i=document.createElement('input');
+      i.type='checkbox';i.name='program';i.value=p.name;i.disabled=closed;i.checked=!closed&&keep.has(p.name);
+      if(p.custom) i.dataset.custom='1';
+      l.append(i,document.createTextNode(p.name+(closed?' ('+st.label+')':'')));
+      box.appendChild(l);
+    });
+    if(!type){const n=document.createElement('span');n.className='hint';n.textContent='단체 유형을 먼저 골라 주세요.';box.appendChild(n);}
+    syncCustom();
+  };
+  const syncCustom=()=>{customBox.hidden=!box.querySelector('input[data-custom]:checked');};
+  const syncType=()=>{
+    const type=form.elements.type.value;
+    form.querySelectorAll('.by-type').forEach(f=>f.hidden=f.dataset.type!==type);
+    renderPrograms(type);
+  };
+  form.addEventListener('change',e=>{
+    if(e.target.name==='type') syncType();
+    if(e.target.name==='program') syncCustom();
+  });
+  syncType();
+
+  const val=n=>{const e=form.elements[n];return e?String(e.value||'').trim():'';};
+  const visible=el=>!el.closest('[hidden]');
 
   const read=()=>{
-    const d={};
-    Object.keys(LABELS).forEach(k=>{
-      if(k==='program') d[k]=[...form.querySelectorAll('input[name=program]:checked')].map(i=>i.value).join(', ');
-      else d[k]=(form.elements[k].value||'').trim();
-    });
+    const type=form.elements.type.value;
+    const d={type:TYPE_LABEL[type]||'',org:val('org'),name:val('name'),tel:val('tel'),email:val('email'),
+      program:[...box.querySelectorAll('input:checked')].map(i=>i.value).join(', '),
+      date:val('date'),count:val('count'),place:val('place'),msg:val('msg'),detail:'',custom:''};
+    const sec=form.querySelector('.by-type[data-type="'+type+'"]');
+    if(sec){
+      d.detail=[...sec.querySelectorAll('input,select,textarea')].filter(e=>e.value.trim())
+        .map(e=>sec.querySelector('label[for="'+e.id+'"]').firstChild.textContent.trim()+': '+e.value.trim()).join(' / ');
+    }
+    if(!customBox.hidden){
+      d.custom=[['목적',val('goal')],['주제',val('topic')],['회차',val('sessions')]].filter(x=>x[1]).map(x=>x.join(': ')).join(' / ');
+    }
     return d;
   };
+
+  const LABELS={type:'단체 유형',org:'단체 이름',name:'담당자',tel:'연락처',email:'이메일',program:'희망 프로그램',date:'희망 시작일',count:'예상 인원',place:'장소',detail:'유형별 내용',custom:'맞춤형 요청',msg:'하고 싶은 말'};
+  const summary=d=>Object.keys(LABELS).filter(k=>d[k]).map(k=>LABELS[k]+': '+d[k]).join('\n');
 
   const check=d=>{
     const bad=[];
     form.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
-    const mark=(k,el)=>{bad.push(LABELS[k]||'개인정보 동의');if(el)el.setAttribute('aria-invalid','true');};
-    ['org','type','name','tel'].forEach(k=>{if(!d[k])mark(k,form.elements[k]);});
-    if(d.tel&&d.tel.replace(/\D/g,'').length<9) mark('tel',form.elements.tel);
-    if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) mark('email',form.elements.email);
-    if(!d.program) mark('program',null);
-    if(!form.elements.agree.checked) mark('agree',form.elements.agree);
+    const mark=(label,el)=>{bad.push(label);if(el)el.setAttribute('aria-invalid','true');};
+    if(!d.type) mark('단체 유형',null);
+    [['org','단체 이름'],['name','담당자 이름'],['tel','연락처']].forEach(([k,l])=>{if(!d[k])mark(l,form.elements[k]);});
+    if(d.tel&&d.tel.replace(/\D/g,'').length<9) mark('연락처 형식',form.elements.tel);
+    if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) mark('이메일 형식',form.elements.email);
+    form.querySelectorAll('[data-req],[data-req-custom]').forEach(e=>{
+      if(visible(e)&&!e.value.trim()) mark(form.querySelector('label[for="'+e.id+'"]').firstChild.textContent.trim(),e);
+    });
+    if(!d.program) mark('희망 프로그램',null);
+    if(!d.date) mark('희망 시작일',dateEl);
+    else if(d.date<dateEl.min) mark('희망 시작일(1개월 뒤부터)',dateEl);
+    if(!form.elements.agree.checked) mark('개인정보 동의',form.elements.agree);
     return bad;
   };
 
-  const summary=d=>Object.keys(LABELS).filter(k=>d[k]).map(k=>LABELS[k]+': '+d[k]).join('\n');
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const showResult=html=>{result.innerHTML=html;result.hidden=false;result.focus({preventScroll:true});result.scrollIntoView({block:'start',behavior:'instant'});};
 
-  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  const showResult=(html)=>{result.innerHTML=html;result.hidden=false;result.focus();result.scrollIntoView({block:'center'});};
-
-  // 구글 설문지로 보내기: 숨긴 iframe 으로 POST 하므로 페이지 이동이 없습니다.
+  // 구글 설문지로 보내기: 숨긴 iframe 으로 보내서 페이지가 바뀌지 않습니다.
   const sendGoogle=d=>new Promise(res=>{
     const g=APPLY.googleForm;
     let frame=document.getElementById('gf-frame');
     if(!frame){frame=document.createElement('iframe');frame.name=frame.id='gf-frame';frame.hidden=true;document.body.appendChild(frame);}
     const f=document.createElement('form');f.action=g.action;f.method='POST';f.target='gf-frame';f.hidden=true;
+    const data=Object.assign({},d,{emailAddress:d.email});
     Object.entries(g.fields).forEach(([k,entry])=>{
-      if(!entry||!d[k]) return;
-      const i=document.createElement('input');i.type='hidden';i.name=entry;i.value=d[k];f.appendChild(i);
+      if(!entry||!data[k]) return;
+      const i=document.createElement('input');i.type='hidden';i.name=entry;i.value=data[k];f.appendChild(i);
     });
     document.body.appendChild(f);
-    frame.onload=()=>{f.remove();res();};
-    f.submit();
-    setTimeout(res,4000); // 응답을 못 읽어도 4초 뒤 완료로 처리
+    let done=false;const fin=()=>{if(done)return;done=true;f.remove();res();};
+    frame.onload=fin; f.submit(); setTimeout(fin,4000);
   });
 
   form.addEventListener('submit',async e=>{
@@ -74,8 +159,8 @@ const APPLY={
     if(bad.length){
       err.textContent='다음 항목을 확인해 주세요: '+[...new Set(bad)].join(', ');
       err.hidden=false;
-      const first=form.querySelector('[aria-invalid="true"]')||document.getElementById('progChoices').querySelector('input');
-      first.focus();
+      const first=form.querySelector('[aria-invalid="true"]')||(d.type?box.querySelector('input:not([disabled])'):form.querySelector('input[name=type]'));
+      if(first) first.focus();
       return;
     }
     err.hidden=true;
@@ -85,22 +170,21 @@ const APPLY={
       btn.disabled=true;btn.textContent='보내는 중…';
       await sendGoogle(d);
       btn.disabled=false;btn.textContent='신청서 보내기';
-      form.reset();
-      showResult('<h3>신청서를 보냈어요</h3><p>'+esc(d.org)+' 신청이 접수되었습니다. 담당자가 확인한 뒤 '+esc(d.tel)+'(으)로 연락드릴게요.</p>');
+      form.reset(); syncType(); form.hidden=true;
+      showResult('<h3>신청이 접수됐어요</h3><p>'+esc(d.org)+'의 신청을 받았습니다. 담당자가 확인한 뒤 '+esc(d.tel)+'(으)로 연락드릴게요.'+(d.email?' 접수 확인 메일도 '+esc(d.email)+'(으)로 보내 드렸어요.':'')+'</p><pre>'+esc(text)+'</pre><p class="note">급한 문의: 010-9247-5147 · 010-2690-9219</p><div class="form-foot"><button type="button" class="btn small line" id="again">신청서 하나 더 쓰기</button></div>');
+      document.getElementById('again').addEventListener('click',()=>{result.hidden=true;form.hidden=false;form.scrollIntoView({block:'start'});});
       return;
     }
 
     const subject='[단체 신청] '+d.org+' · '+d.program;
-    const body='극단 터 교육·단체 프로그램 신청서\n\n'+text+'\n\n(홈페이지 신청서에서 보냄)';
+    const body='극단 터 교육 프로그램 단체 신청서\n\n'+text+'\n\n(홈페이지 신청서에서 보냄)';
     location.href='mailto:'+APPLY.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     showResult(
       '<h3>메일 창에서 보내기를 눌러 주세요</h3>'+
-      '<p>신청 내용이 채워진 메일 창을 열었어요. 메일을 보내야 신청이 끝납니다. 메일 창이 열리지 않았다면 아래 내용을 복사해 <b>'+APPLY.email+'</b>로 보내거나 문자로 보내 주세요.</p>'+
-      '<pre id="applyText">'+esc(text)+'</pre>'+
+      '<p>신청 내용이 채워진 메일 창을 열었어요. 메일을 보내야 신청이 끝납니다. 메일 창이 열리지 않았다면 아래 내용을 복사해 <b>'+APPLY.email+'</b>로 보내 주세요.</p>'+
+      '<pre>'+esc(text)+'</pre>'+
       '<div class="form-foot"><button type="button" class="btn small" id="copyApply">신청 내용 복사</button><a class="btn small line" href="tel:01092475147">전화로 신청하기</a></div>'
     );
-    document.getElementById('copyApply').addEventListener('click',ev=>{
-      navigator.clipboard.writeText(text).then(()=>{ev.target.textContent='복사됨';});
-    });
+    document.getElementById('copyApply').addEventListener('click',ev=>{navigator.clipboard.writeText(text).then(()=>{ev.target.textContent='복사됨';});});
   });
 })();
