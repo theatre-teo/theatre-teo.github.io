@@ -180,6 +180,24 @@
           <div class="field" role="group" aria-labelledby="l-prog"><span class="lab" id="l-prog">희망 프로그램<span class="req">*</span></span>
             <div class="choices" id="progChoices"><!-- js/apply.js 의 PROGRAMS 로 채워집니다 --></div>
           </div>
+          <!-- 숨비소리를 고르면 보이는 칸: 구글 설문지 '숨비소리 신청서' 문항과 같습니다. value 글자를 바꾸면 설문지 선택지도 똑같이 바꿔야 해요 -->
+          <div class="by-sumbi" hidden>
+            <div class="field"><label for="s-grade">참여 대상 학년<span class="req">*</span></label>
+              <select id="s-grade" name="sGrade" data-req-sumbi><option value="">선택</option><option>5학년</option><option>6학년</option><option>5~6학년 혼합</option></select></div>
+            <div class="field"><label for="s-mode">수업 운영 형태<span class="req">*</span> <span class="hint">연계형은 6차시 뒤 학년 전체 성과공유회(60~90분)를 더해요</span></label>
+              <select id="s-mode" name="sMode" data-req-sumbi><option value="">선택</option>
+                <option value="기본형 (학급별 6차시 수업): 학급별 40분 수업으로 모둠별 쇼케이스 및 디롤링까지 진행">기본형: 학급별 6차시</option>
+                <option value="연계형 (학급별 6차시 + 특별 공연일 성과공유회): 학급별 6차시 마무리 이후 별도 지정일에 학년 전체가 모여 전문 예술인(극단 터, 미술, 음악·작곡, 판소리 등)의 시연 공연과 관객과의 대화를 함께 진행 (약 60~90분 내외, 학교 일정에 맞춰 조정 가능)">연계형: 6차시 + 특별 공연일 성과공유회</option></select></div>
+            <div class="field"><label for="s-when">수업 희망 기간과 요일·교시<span class="req">*</span></label><textarea id="s-when" name="sWhen" data-req-sumbi placeholder="예: 3월 둘째 주부터 매주 화요일 3~4교시"></textarea></div>
+            <div class="field"><label for="s-av">교실 화면·스피커 사용<span class="req">*</span> <span class="hint">영상 시청과 파도 소리·MR 재생이 있어요</span></label>
+              <select id="s-av" name="sAv" data-req-sumbi><option value="">선택</option><option value="예, 교실 내 화면 및 스피커 사용 가능합니다.">사용할 수 있어요</option><option value="별도 준비 또는 지원이 필요합니다.">따로 준비가 필요해요</option></select></div>
+            <div class="field"><label for="s-art">4차시 미술 활동 공간<span class="req">*</span> <span class="hint">아크릴 물감·접착제를 써서 환기와 패널 건조 공간이 필요해요</span></label>
+              <select id="s-art" name="sArt" data-req-sumbi><option value="">선택</option><option value="예, 환기 및 건조 보관이 가능한 교실/미술실이 있습니다.">환기·건조 가능한 교실/미술실이 있어요</option><option value="확인 후 별도 협의가 필요합니다.">확인 후 협의할게요</option></select></div>
+            <div class="field"><label for="s-hall">특별 공연일 장소 <span class="hint">연계형일 때</span></label>
+              <select id="s-hall" name="sHall"><option value="">선택</option><option>학교 체육관 사용 가능</option><option>소강당(강당) 사용 가능</option><option>기본형(학급별 6차시)만 신청함</option></select></div>
+            <div class="field"><label for="s-photo">수업 사진·영상 촬영<span class="req">*</span> <span class="hint">동의하지 않은 학생은 찍지 않아요</span></label>
+              <select id="s-photo" name="sPhoto" data-req-sumbi><option value="">선택</option><option>학교 자체 촬영 동의서 사전 배부 및 확인 가능</option><option>촬영 없이 수업만 진행 희망</option></select></div>
+          </div>
           <div class="by-custom" hidden>
             <div class="field"><label for="f-goal">맞춤형 프로그램으로 이루고 싶은 것<span class="req">*</span></label><input type="text" id="f-goal" name="goal" data-req-custom placeholder="예: 신입 직원끼리 친해지기, 연말 행사 공연"></div>
             <div class="row">
