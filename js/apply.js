@@ -23,8 +23,18 @@ const LEAD_MONTHS=1;
 const APPLY=Object.assign({
   email:'landtravel@hanmail.net',
   forms:{
-    sumbi:{action:'', fields:{org:'',name:'',tel:'',grade:'',classes:'',mode:'',when:'',av:'',art:'',hall:'',photo:'',msg:'',emailAddress:'emailAddress'}},
-    custom:{action:'', fields:{type:'',org:'',name:'',tel:'',detail:'',goal:'',topic:'',sessions:'',date:'',count:'',place:'',msg:'',emailAddress:'emailAddress'}}
+    sumbi:{ // [극단 터] <두모악, 슬도에 남은 숨비소리> 교육 프로그램 신청서
+      action:'https://docs.google.com/forms/d/e/1FAIpQLSdAvwEMDXpnCro07HC2yOl8t2oWP3KI7ltK50N7Yni8XpTjiw/formResponse',
+      fields:{org:'entry.904330882',name:'entry.229499314',tel:'entry.1229917194',grade:'entry.30641237',classes:'entry.1371922111',
+        mode:'entry.1312420021',when:'entry.1521511781',av:'entry.599931180',art:'entry.21094443',hall:'entry.799131176',
+        photo:'entry.1080493188',msg:'entry.2014717681',emailAddress:'emailAddress'}
+    },
+    custom:{ // [극단 터] 맞춤형 교육 프로그램 신청서
+      action:'https://docs.google.com/forms/d/e/1FAIpQLSfqDhXy3oxSWOuVn28vKFFAa-exppD4DhRHeryREQFibLKK7A/formResponse',
+      fields:{type:'entry.1445600064',org:'entry.840880591',name:'entry.1896753596',tel:'entry.2114149541',detail:'entry.866551819',
+        goal:'entry.1123291932',topic:'entry.909641638',sessions:'entry.1341114497',date:'entry.1850967610',count:'entry.952361435',
+        place:'entry.1912290615',msg:'entry.2104018074',emailAddress:'emailAddress'}
+    }
   }
 },window.APPLY_OVERRIDE||{});
 
