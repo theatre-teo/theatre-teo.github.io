@@ -59,7 +59,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .band{padding-block:72px}
 .band.mist{background:var(--mist)}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:32px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.sec-head h2,.sec-head h1{font-size:clamp(1.8rem,4vw,2.5rem)}
 .sec-head p{color:var(--muted);max-width:32em}
 @media (max-width:720px){.band{padding-block:52px}}
 
@@ -152,6 +152,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* 출연·제작 (밤바다 색) */
 .cc{--gold:#e0b65c;--cc-fg:#eef3f7;--cc-muted:#a9bccb;--cc-line:rgba(224,182,92,.35);background:var(--deep);color:var(--cc-fg)}
 .cc .sec-head p{color:var(--cc-muted)}
+.cc .back{margin:0 0 20px;font-size:.92rem}
+.cc .back a{color:var(--gold)}
 .cc h3{font-family:var(--body);font-weight:700;font-size:.95rem;color:var(--gold);margin:32px 0 12px}
 .cc-cast{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
 .cc-cast div{border-top:1px solid var(--cc-line);padding:12px 0;min-width:0}
