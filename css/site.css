@@ -139,6 +139,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .teaser .cta{margin-top:22px}
 .teaser .btn.line{color:#eef1f4;box-shadow:inset 0 0 0 1.5px #c9ad7d}
 .teaser .btn.line:hover{background:#c9ad7d;color:#0b0d10}
+.band.teaser-alt{background:#140d0b;border-top:1px solid rgba(201,173,125,.18)}
+.teaser-alt .tag-pill{background:#b8562e}
+.teaser-alt .genre{color:#e0a070}
 @media (max-width:760px){.teaser-grid{grid-template-columns:1fr;gap:28px}.teaser-vid{max-width:320px;margin:0 auto;width:100%}}
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
 .vid-card{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(180deg,rgba(6,35,58,.1),rgba(6,35,58,.7)),url(../img/haemong-bg.jpg) center/cover no-repeat,var(--deep);text-decoration:none;color:#fff}
