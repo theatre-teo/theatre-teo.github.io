@@ -131,8 +131,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .teaser .tag-pill{background:#a88a5a}
 .teaser h2{font-size:clamp(2.4rem,6vw,3.6rem);margin:14px 0 6px;letter-spacing:.2em}
 .teaser .genre{display:block;color:#c9ad7d;font-size:1.05rem;margin-bottom:16px}
-.teaser .lead{color:#c3cbd2;max-width:30em}
-.teaser-note{color:#8f9aa3;font-size:.92rem;margin-top:12px}
+.teaser-tagline{font-family:var(--display);font-size:1.3rem;color:#eef1f4;margin-bottom:18px}
+.teaser-story{color:#c3cbd2;max-width:38em}
+.teaser-story p+p{margin-top:14px}
+@media (max-width:760px){.teaser-story br{display:none}}
+.teaser-note{color:#8f9aa3;font-size:.92rem;margin-top:20px}
 .teaser .cta{margin-top:22px}
 .teaser .btn.line{color:#eef1f4;box-shadow:inset 0 0 0 1.5px #c9ad7d}
 .teaser .btn.line:hover{background:#c9ad7d;color:#0b0d10}
